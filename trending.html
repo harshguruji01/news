@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trending News | GuruNEWS</title>
+  <meta name="description" content="Most-read and timely National and International stories on GuruNEWS.">
+  <link rel="stylesheet" href="styles.css">
+  <script>(function(){try{var t=localStorage.getItem('gurunews-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button id="mobile-menu-btn" class="btn btn-icon mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="brand-wrap"><div class="brand-title">Guru<span>NEWS</span></div></a>
+      </div>
+      <nav class="desktop-nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="national.html">National</a>
+        <a class="nav-link" href="international.html">International</a>
+        <a class="nav-link" href="latest.html">Latest News</a>
+        <a class="nav-link active" href="trending.html">Trending</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn" href="search.html">Search</a>
+        <button id="theme-toggle-btn" class="btn btn-icon" type="button" aria-label="Toggle theme">☾</button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer"><div class="container"><a href="index.html">Home</a><a href="national.html">National</a><a href="international.html">International</a><a href="latest.html">Latest</a><a href="trending.html">Trending</a><a href="search.html">Search</a></div></nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="font-editorial" style="font-size:2.25rem;margin-bottom:0.5rem;">Trending Stories</h1>
+      <p style="color:var(--text-secondary);margin-bottom:1.5rem;">Ranked by real readership engagement and recency.</p>
+      <div id="listing-grid" class="grid-cards grid-cards-3" data-sort="trending"></div>
+      <div style="text-align:center;margin-top:2rem;"><button id="load-more-btn" class="btn" type="button" style="display:none;">Load More</button></div>
+    </div>
+  </main>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2026 GuruNEWS by HarshGuruJi</span><span><a href="index.html">Home</a> • <a href="sitemap.html">Sitemap</a></span></div></div></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

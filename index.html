@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuruNEWS — Your World. Your News. Your Knowledge.</title>
+  <meta name="description" content="GuruNEWS provides National (India) and International news from verified sources — free and accessible without login.">
+  <link rel="canonical" href="https://news.webguruji.online/">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('gurunews-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-bar-inner">
+        <div>
+          <span id="live-datetime">Live Edition</span>
+          <span> | Your World. Your News. Your Knowledge.</span>
+        </div>
+        <div class="utility-links">
+          <a href="national.html">India Edition</a>
+          <span>•</span>
+          <a href="international.html">Global Edition</a>
+        </div>
+      </div>
+    </div>
+    <div class="container nav-bar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <button id="mobile-menu-btn" class="btn btn-icon mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        <a href="index.html" class="brand-wrap" aria-label="GuruNEWS Home">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#0f3d75"/>
+            <path d="M10 18C10 13.5817 13.5817 10 18 10C20.5 10 22.7 11.1 24.2 12.9L21.5 15.2C20.6 14.1 19.4 13.5 18 13.5C15.5 13.5 13.5 15.5 13.5 18C13.5 20.5 15.5 22.5 18 22.5C20.1 22.5 21.8 21.2 22.3 19.4H18V16.4H26V18C26 22.4183 22.4183 26 18 26C13.5817 26 10 22.4183 10 18Z" fill="#ffffff"/>
+            <circle cx="27" cy="9" r="3" fill="#38bdf8"/>
+          </svg>
+          <div>
+            <div class="brand-title">Guru<span>NEWS</span></div>
+            <span class="brand-sub">by HarshGuruJi</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="national.html">National</a>
+        <a class="nav-link" href="international.html">International</a>
+        <a class="nav-link" href="latest.html">Latest News</a>
+        <a class="nav-link" href="trending.html">Trending</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="search-toggle-btn" class="btn" type="button" aria-label="Toggle search">Search</button>
+        <button id="theme-toggle-btn" class="btn btn-icon" type="button" aria-label="Toggle theme">☾</button>
+      </div>
+    </div>
+
+    <div id="search-drawer" class="search-drawer">
+      <div class="container">
+        <form id="header-search-form" class="search-form">
+          <input id="header-search-input" class="input" type="search" placeholder="Search National, International, topics, publishers..." aria-label="Search news">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="container">
+        <a href="index.html">Home</a>
+        <a href="national.html">National (India)</a>
+        <a href="international.html">International</a>
+        <a href="latest.html">Latest News</a>
+        <a href="trending.html">Trending</a>
+        <a href="search.html">Search News</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="category-strip" aria-label="Categories">
+        <a class="pill pill-primary" href="national.html">National (India)</a>
+        <a class="pill" href="international.html">International</a>
+        <a class="pill" href="national.html?category=politics">Politics</a>
+        <a class="pill" href="national.html?category=business">Business</a>
+        <a class="pill" href="national.html?category=economy">Economy</a>
+        <a class="pill" href="national.html?category=technology">Technology</a>
+        <a class="pill" href="national.html?category=science">Science</a>
+        <a class="pill" href="national.html?category=education">Education</a>
+        <a class="pill" href="national.html?category=sports">Sports</a>
+        <a class="pill" href="national.html?category=environment">Environment</a>
+        <a class="pill" href="national.html?category=entertainment">Entertainment</a>
+        <a class="pill" href="national.html?category=health">Health</a>
+      </div>
+
+      <div id="home-feed-root">
+        <section aria-labelledby="hero-h">
+          <div class="section-header">
+            <h1 id="hero-h" class="section-title">Top Stories</h1>
+          </div>
+          <div id="home-hero" class="hero-grid"></div>
+        </section>
+
+        <div class="layout-split">
+          <div style="display:flex;flex-direction:column;gap:3rem;">
+            <section aria-labelledby="nat-h">
+              <div class="section-header">
+                <h2 id="nat-h" class="section-title">National News — India</h2>
+                <a href="national.html" style="font-size:0.875rem;font-weight:600;color:var(--accent-primary);">View All →</a>
+              </div>
+              <div id="home-national" class="grid-cards"></div>
+            </section>
+
+            <section aria-labelledby="intl-h">
+              <div class="section-header">
+                <h2 id="intl-h" class="section-title">International News — World</h2>
+                <a href="international.html" style="font-size:0.875rem;font-weight:600;color:var(--accent-primary);">View All →</a>
+              </div>
+              <div id="home-international" class="grid-cards"></div>
+            </section>
+          </div>
+
+          <aside style="display:flex;flex-direction:column;gap:2rem;">
+            <section class="panel" aria-labelledby="trend-h">
+              <div class="section-header" style="margin-bottom:0.75rem;">
+                <h2 id="trend-h" class="section-title" style="font-size:1.125rem;">Trending Stories</h2>
+                <a href="trending.html" style="font-size:0.75rem;font-weight:600;color:var(--accent-primary);">View All</a>
+              </div>
+              <div id="home-trending"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="lat-h">
+              <div class="section-header" style="margin-bottom:0.75rem;">
+                <h2 id="lat-h" class="section-title" style="font-size:1.125rem;">Latest Updates</h2>
+                <a href="latest.html" style="font-size:0.75rem;font-weight:600;color:var(--accent-primary);">View All</a>
+              </div>
+              <div id="home-latest"></div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-title">Guru<span>NEWS</span></div>
+          <p style="font-size:0.875rem;color:var(--text-secondary);">Your World. Your News. Your Knowledge.</p>
+          <p style="font-size:0.75rem;color:var(--text-muted);">Free public access — no login or subscription required.</p>
+        </div>
+        <div>
+          <div class="footer-heading">News Sections</div>
+          <ul class="footer-list">
+            <li><a href="national.html">National News (India)</a></li>
+            <li><a href="international.html">International News</a></li>
+            <li><a href="latest.html">Latest News</a></li>
+            <li><a href="trending.html">Trending Stories</a></li>
+            <li><a href="search.html">Search News</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Categories</div>
+          <ul class="footer-list">
+            <li><a href="national.html?category=politics">Politics</a></li>
+            <li><a href="national.html?category=business">Business &amp; Economy</a></li>
+            <li><a href="national.html?category=technology">Technology</a></li>
+            <li><a href="national.html?category=science">Science &amp; Education</a></li>
+            <li><a href="national.html?category=sports">Sports</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Publication &amp; Policies</div>
+          <ul class="footer-list">
+            <li><a href="about.html">About GuruNEWS</a></li>
+            <li><a href="editorial-policy.html">Editorial Policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="sitemap.html">HTML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GuruNEWS by HarshGuruJi. All rights reserved.</span>
+        <span>https://news.webguruji.online</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
