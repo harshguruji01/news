@@ -5,9 +5,11 @@ import { GNewsAdapter } from "./gnews";
 import { MediaStackAdapter } from "./mediastack";
 import { NewsApiOrgAdapter } from "./newsapi";
 import { NewsDataAdapter } from "./newsdata";
+import { SerpApiGoogleNewsAdapter } from "./serpapi";
 
 const ADAPTERS: Record<string, NewsProviderAdapter> = {
   freenewsapi: new FreeNewsApiAdapter(),
+  serpapi: new SerpApiGoogleNewsAdapter(),
   gnews: new GNewsAdapter(),
   newsdata: new NewsDataAdapter(),
   newsapi: new NewsApiOrgAdapter(),

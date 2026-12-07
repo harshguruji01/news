@@ -266,4 +266,41 @@ describe("GuruNEWS Core Platform Tests", () => {
       globalThis.fetch = originalFetch;
     }
   });
+
+  it("normalizes SerpApi Google News responses", async () => {
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async () => {
+      return new Response(
+        JSON.stringify({
+          news_results: [
+            {
+              title: "ISRO plans deep space mission",
+              link: "https://example.in/isro-deep-space",
+              snippet: "Indian space agency outlines roadmap.",
+              source: { name: "Space India", authors: ["Desk"] },
+              thumbnail: "https://example.in/space.jpg",
+              iso_date: "2026-12-07T11:00:00Z",
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }) as typeof fetch;
+
+    try {
+      const adapter = getProviderAdapter("serpapi");
+      const result = await adapter.fetchHeadlines({
+        apiKey: "secret_api_key",
+        baseUrl: "https://serpapi.com",
+        query: "space",
+        country: "in",
+      });
+      assert.equal(result.articles.length, 1);
+      assert.equal(result.articles[0].title, "ISRO plans deep space mission");
+      assert.equal(result.articles[0].sourceName, "Space India");
+      assert.equal(result.articles[0].author, "Desk");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });
