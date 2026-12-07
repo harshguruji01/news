@@ -11,16 +11,24 @@ interface FreeNewsListItem {
   title?: string;
   description?: string;
   summary?: string;
+  incipit?: string;
   url?: string;
+  original_url?: string;
   link?: string;
   image_url?: string;
+  thumbnail?: string;
   image?: string;
   source?: string | { name?: string; domain?: string };
+  publisher?: string;
   author?: string;
+  authors?: string[];
   category?: string;
   categories?: string[];
+  topics?: string[];
   country?: string;
+  countries?: string[];
   language?: string;
+  languages?: string[];
   published_at?: string;
 }
 
@@ -73,14 +81,16 @@ export class FreeNewsApiAdapter implements NewsProviderAdapter {
         }
       }
 
-      const originalUrl = (detail.url || detail.link || "").trim();
+      const originalUrl = (detail.original_url || detail.url || detail.link || "").trim();
       const title = (detail.title || "").trim();
       if (!title || !originalUrl) continue;
 
       const sourceName =
-        typeof detail.source === "string"
+        detail.publisher ||
+        (typeof detail.source === "string"
           ? detail.source
-          : detail.source?.name || "External Publisher";
+          : detail.source?.name) ||
+        "External Publisher";
 
       let domain = typeof detail.source === "object" ? detail.source?.domain || "" : "";
       if (!domain) {
@@ -91,27 +101,43 @@ export class FreeNewsApiAdapter implements NewsProviderAdapter {
         }
       }
 
+      const author =
+        detail.author ||
+        (Array.isArray(detail.authors) ? detail.authors.filter(Boolean).join(", ") : "");
+      const categoryHint =
+        detail.category ||
+        (Array.isArray(detail.topics) && detail.topics[0]) ||
+        (Array.isArray(detail.categories) && detail.categories[0]) ||
+        params.category ||
+        "";
+      const countryHint =
+        detail.country ||
+        (Array.isArray(detail.countries) && detail.countries[0]) ||
+        params.country ||
+        "";
+      const language =
+        detail.language ||
+        (Array.isArray(detail.languages) && detail.languages[0]) ||
+        params.language ||
+        "en";
+
       articles.push({
         providerArticleId: detail.uuid || originalUrl,
         title,
-        summary: (detail.description || detail.summary || title).trim(),
+        summary: (detail.incipit || detail.description || detail.summary || title).trim(),
         content: "",
         contentLicense: "summary_only",
         allowFullText: false,
         originalUrl,
-        imageUrl: (detail.image_url || detail.image || "").trim(),
+        imageUrl: (detail.thumbnail || detail.image_url || detail.image || "").trim(),
         imageCredit: sourceName,
         imageAlt: title,
         sourceName: sourceName.trim(),
         sourceDomain: domain,
-        author: (detail.author || "").trim(),
-        categoryHint:
-          detail.category ||
-          (Array.isArray(detail.categories) && detail.categories[0]) ||
-          params.category ||
-          "",
-        countryHint: (detail.country || params.country || "").toUpperCase(),
-        language: detail.language || params.language || "en",
+        author: author.trim(),
+        categoryHint,
+        countryHint: countryHint.toUpperCase(),
+        language,
         publishedAt: detail.published_at || new Date().toISOString(),
         isBreakingHint: false,
       });
