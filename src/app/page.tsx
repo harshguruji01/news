@@ -98,20 +98,26 @@ export default function HomePage() {
               className="mx-auto mt-3 max-w-2xl text-base leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              Your World. Your News. Your Knowledge. GuruNEWS is ready for live journalism.
-              Configure your News API credentials in environment variables or the editorial
-              dashboard to begin automatic National and International ingestion.
+              Your World. Your News. Your Knowledge. Live National and International
+              stories are being synchronized. Please check back shortly.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
-                href="/admin"
+                href="/national"
                 className="rounded-lg px-5 py-2.5 text-sm font-semibold"
                 style={{
                   backgroundColor: "var(--accent-primary)",
                   color: "var(--accent-contrast)",
                 }}
               >
-                Configure News API in Admin
+                National News
+              </Link>
+              <Link
+                href="/international"
+                className="rounded-lg border px-5 py-2.5 text-sm font-semibold"
+                style={{ borderColor: "var(--border-color)" }}
+              >
+                International News
               </Link>
               <Link
                 href="/about"

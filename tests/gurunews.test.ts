@@ -25,6 +25,7 @@ import {
   buildSitemapIndexXml,
 } from "../src/lib/seo/sitemap";
 import { verifySameOrigin } from "../src/lib/auth/csrf";
+import { getProviderAdapter } from "../src/lib/news-api/adapters";
 import type { NormalizedArticle } from "../src/lib/news-api/types";
 
 function makeArticle(overrides: Partial<NormalizedArticle> = {}): NormalizedArticle {
@@ -216,5 +217,49 @@ describe("GuruNEWS Core Platform Tests", () => {
       },
     });
     assert.equal(verifySameOrigin(evilReq), false);
+  });
+
+  it("normalizes FreeNewsApi.io /v1/news + /v1/details responses", async () => {
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: string | URL) => {
+      const url = String(input);
+      if (url.includes("/v1/news")) {
+        return new Response(
+          JSON.stringify({
+            data: [{ uuid: "ee1cab5b-77fe-44f5-952f-3c16e0786b7a", title: "India launches new mission" }],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          data: {
+            uuid: "ee1cab5b-77fe-44f5-952f-3c16e0786b7a",
+            title: "India launches new mission",
+            description: "ISRO confirmed successful launch from Sriharikota.",
+            url: "https://example.in/isro-mission",
+            source: "India Science Desk",
+            country: "in",
+            published_at: "2026-12-07T10:00:00Z",
+          },
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }) as typeof fetch;
+
+    try {
+      const adapter = getProviderAdapter("freenewsapi");
+      const result = await adapter.fetchHeadlines({
+        apiKey: "test-key",
+        baseUrl: "https://api.freenewsapi.io",
+        country: "in",
+      });
+      assert.equal(result.articles.length, 1);
+      assert.equal(result.articles[0].providerArticleId, "ee1cab5b-77fe-44f5-952f-3c16e0786b7a");
+      assert.equal(result.articles[0].originalUrl, "https://example.in/isro-mission");
+      assert.equal(result.articles[0].sourceName, "India Science Desk");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
   });
 });

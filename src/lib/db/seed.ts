@@ -17,6 +17,7 @@ const DEFAULT_CATEGORIES = [
 ] as const;
 
 const DEFAULT_PROVIDERS = [
+  { name: "FreeNewsApi.io", slug: "freenewsapi", baseUrl: "https://api.freenewsapi.io" },
   { name: "GNews", slug: "gnews", baseUrl: "https://gnews.io/api/v4" },
   { name: "NewsData.io", slug: "newsdata", baseUrl: "https://newsdata.io/api/1" },
   { name: "NewsAPI.org", slug: "newsapi", baseUrl: "https://newsapi.org/v2" },

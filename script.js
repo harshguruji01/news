@@ -167,25 +167,11 @@
     container.innerHTML = `
       <div class="panel" style="text-align:center;padding:2.5rem;">
         <h2 class="font-editorial" style="margin:0 0 0.5rem;">${escapeHtml(message)}</h2>
-        <p style="color:var(--text-secondary);font-size:0.9rem;max-width:40rem;margin:0 auto 1rem;">
-          GuruNEWS never fabricates news headlines. Connect your GuruNEWS Node.js backend URL (<code>/api/articles</code>) to load live National and International news.
+        <p style="color:var(--text-secondary);font-size:0.9rem;max-width:40rem;margin:0 auto;">
+          Live National and International news stories are being synchronized. Please check back shortly.
         </p>
-        <div style="display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;max-width:30rem;margin:0 auto;">
-          <input id="api-base-input" class="input" type="url" placeholder="https://news.webguruji.online" value="${escapeHtml(localStorage.getItem(API_BASE_KEY) || "https://news.webguruji.online")}" style="flex:1;min-width:200px;">
-          <button id="api-base-save" class="btn btn-primary" type="button">Connect API</button>
-        </div>
       </div>
     `;
-    const saveBtn = document.getElementById("api-base-save");
-    if (saveBtn) {
-      saveBtn.addEventListener("click", function () {
-        const val = document.getElementById("api-base-input").value.trim();
-        if (val) {
-          localStorage.setItem(API_BASE_KEY, val);
-          window.location.reload();
-        }
-      });
-    }
   }
 
   async function initHomePage() {

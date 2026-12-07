@@ -1,11 +1,13 @@
 import type { NewsProviderAdapter } from "../types";
 import { CustomJsonAdapter } from "./custom";
+import { FreeNewsApiAdapter } from "./freenewsapi";
 import { GNewsAdapter } from "./gnews";
 import { MediaStackAdapter } from "./mediastack";
 import { NewsApiOrgAdapter } from "./newsapi";
 import { NewsDataAdapter } from "./newsdata";
 
 const ADAPTERS: Record<string, NewsProviderAdapter> = {
+  freenewsapi: new FreeNewsApiAdapter(),
   gnews: new GNewsAdapter(),
   newsdata: new NewsDataAdapter(),
   newsapi: new NewsApiOrgAdapter(),
