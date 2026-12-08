@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 class MainActivity : AppCompatActivity() {
@@ -52,6 +53,10 @@ class MainActivity : AppCompatActivity() {
                     val url = request?.url?.toString() ?: return false
                     if (url.startsWith("http://") || url.startsWith("https://")) {
                         val host = Uri.parse(url).host ?: ""
+                        if (host == "login.webguruji.online" || host.endsWith("google.com") || host.endsWith("googleusercontent.com")) {
+                            CustomTabsIntent.Builder().build().launchUrl(this@MainActivity, Uri.parse(url))
+                            return true
+                        }
                         if (host.endsWith("webguruji.online")) return false
                     }
                     return try {

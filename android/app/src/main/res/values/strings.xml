@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">GuruNews</string>
+    <string name="google_client_id" translatable="false">546060150405-jtjma7ptos9f6493th7hequ88qvmkghf.apps.googleusercontent.com</string>
 </resources>
